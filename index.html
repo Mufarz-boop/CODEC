@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Sunyi — Yang Tidak Terucap</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Marcellus&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+/* BACKGROUND */
+body{
+  font-family:'Inter',sans-serif;
+  background:url('background 3.jpeg') no-repeat center center/cover;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:50px 20px;
+  position:relative;
+  overflow:hidden;
+  color:#f1f1f1;
+}
+
+/* Overlay lembut */
+body::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.45);
+  pointer-events:none;
+}
+
+/* TITLE */
+#title{
+  font-family:'Playfair Display',serif;
+  font-size:3.5rem;
+  letter-spacing:2px;
+  font-weight:600;
+  opacity:0;
+  animation:fadeIn 2s forwards .4s;
+  z-index:3;
+}
+
+/* LINE DECORATION */
+.decorative-line{
+  width:80px;
+  height:2px;
+  background:#d1c7b2;
+  margin:18px auto 40px;
+  opacity:0;
+  animation:fadeIn 2s forwards 1s;
+}
+
+/* TEXT BOX */
+.text-box{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.25);
+  border-radius:12px;
+  width:80%;
+  max-width:900px;
+  padding:35px 45px;
+  backdrop-filter:blur(8px);
+  max-height:60vh;
+  overflow-y:auto;
+  font-size:1.3rem;
+  line-height:2;
+  opacity:0;
+  transform:translateY(30px);
+  transition:1.4s ease;
+  z-index:3;
+  font-family:"Marcellus",serif;
+}
+
+/* SCROLLBAR */
+.text-box::-webkit-scrollbar{width:6px;}
+.text-box::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.35);
+  border-radius:10px;
+}
+
+/* BUTTON */
+button{
+  margin-top:35px;
+  padding:14px 45px;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+  border:1px solid rgba(255,255,255,0.45);
+  border-radius:40px;
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.3s;
+  opacity:0;
+  animation:fadeIn 2s forwards 1.4s;
+  z-index:3;
+}
+button:hover{
+  background:rgba(255,255,255,0.28);
+  transform:translateY(-2px);
+}
+
+/* FADE */
+@keyframes fadeIn{to{opacity:1;}}
+
+/* BREATHE GLOW */
+.breathe{
+  animation:breathe 6s infinite ease-in-out;
+}
+@keyframes breathe{
+  0%{text-shadow:0 0 6px rgba(255,255,255,0.3);}
+  50%{text-shadow:0 0 14px rgba(255,255,255,0.7);}
+  100%{text-shadow:0 0 6px rgba(255,255,255,0.3);}
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="title">Ruang Sunyi</h1>
+<div class="decorative-line"></div>
+
+<div class="text-box" id="text"></div>
+
+<button id="revealButton">Buka</button>
+
+<script>
+const textBox=document.getElementById('text');
+const btn=document.getElementById('revealButton');
+const content = `
+Ada sesuatu yang selama ini aku simpan dalam variabel paling sunyi di dalam diriku.
+Sebut saja: const rasa = "kamu";
+
+Aku tidak pernah meng-export rasa ini.
+Tidak pernah ku-push ke repo mana pun.
+Tidak pernah ku deploy ke dunia nyata.
+Aku biarkan ia berjalan di background process,
+pelan,
+stabil,
+tanpa logging.
+
+Bukan karena aku tidak yakin.
+Bukan juga karena aku ingin menyembunyikan sesuatu.
+Hanya saja,
+beberapa perasaan tidak diciptakan untuk tampil di UI.
+Ada yang hanya ingin hidup di kernel,
+di inti yang paling dasariah,
+tempat bahasa manusia kehilangan akurasinya.
+
+Dan kamu,
+kamu adalah algoritma yang tidak pernah gagal mengembalikan "ketenangan"
+meski input hidupku kacau.
+
+Aku menyukaimu bukan sebagai kejutan.
+Bukan sebagai bug yang tiba-tiba muncul.
+Aku menyukaimu sebagai sesuatu yang terstruktur,
+runtut,
+dan konstan.
+
+Seperti fungsi yang selalu mengembalikan nilai yang sama,
+meski dunia di luar berubah.
+
+Jika aku boleh jujur:
+setiap kali aku berpikir tentang masa depan,
+pointer-nya selalu mengarah kepadamu.
+
+Tidak ada syntax yang cukup cantik untuk menjelaskan ini.
+Tidak ada bahasa pemrograman yang memiliki tipe data cukup luas
+untuk menampung apa yang terasa di dadaku.
+
+Tapi kalau kau ingin mendengarnya dalam satu baris:
+return "Aku menyukaimu, sederhana namun pasti";
+
+Kalau kau merasakan hal yang sama,
+meski hanya 0.5 dalam rentang 0 sampai 1,
+itu sudah cukup.
+Nilai sekecil itu akan selalu bisa ku-normalize
+menjadi sesuatu yang bisa tumbuh.
+
+Dan kalau pun tidak,
+aku tetap akan menyimpanmu di memory yang tidak akan pernah kuhapus.
+
+Karena beberapa variabel memang tidak pernah perlu diubah nilainya.
+`;
+
+let i=0;
+function type(){
+  if(i<content.length){
+    textBox.textContent+=content.charAt(i);
+    i++;
+    setTimeout(type,35);
+  }else{
+    textBox.classList.add("breathe");
+  }
+}
+
+btn.addEventListener("click",()=>{
+  btn.remove();
+  textBox.style.opacity="1";
+  textBox.style.transform="translateY(0)";
+  setTimeout(type,400);
+});
+</script>
+
+</body>
+</html>
